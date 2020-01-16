@@ -14,5 +14,21 @@ Welcome to the pymatgen-vasp- wiki!
 + 定理一：从薛定谔方程得到的基态能量是电荷密度的唯一函数，或者说基态电荷密度唯一决定了基态的所有性质，包括能量和波函数
 + 定理二：使整体泛函最小化的电荷密度就是对应于薛定谔方程完全解的真实电荷密度。  
 
-将上述定理中的泛函写成单电子波函数的形式，则能量泛函可以写成
-![kong](https://github.com/JabinHao/vasp-py/picture/能量泛函.jpg)
+将上述定理中的泛函写成单电子波函数的形式，则能量泛函可以写成  
+ <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/energy.jpg" width = "300" height = "30"/></div>   
+其中，将泛函分开为能够简单解析的“know”项和“XC”项，前者包括四部分，后者是交换关联泛函，它的定义是没有包含在“know”项中的所有其他量子力学效应。  
+<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/Eknow.JPG" width = "450" height = "90"/></div>   
+上式中的四项分别为：电子的动能，电子和原子核之间的库伦作用，电子之间的库伦作用，原子核之间的库伦作用。   
+
+那么问题来了，我们如何求总能泛函的最小能量解呢，W。Kohn和L.J.Sham给出了答案：Kohn-Sham方程：  
+<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/KS.JPG" width = "400" height = "50"/></div>   
+式中三个V为三个势能项，其中第二个为Hatree势能，可以写为：
+<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/Hatree.JPG" width = "250" height = "50"/></div>  
+  该势能描述的是一个K-S方程所考虑的单个电子，与该问题中全部电子所产生的总电荷密度之间的库伦排斥作用。其中包含了自作用，这在物理上是不存在的，因此需要在交换作用能中进行修正。V$_XC$可以在形式上表示为交换关联能的“泛函导数”，及  
+<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/XC.JPG" width = "250" height = "60"/></div>  
+但是到这里出了一点问题, 我们陷入了一个死循环:
+`求单电子波函数->求解K-S方程->需要确定Hatree势能->需要知道电荷密度n(r)->需要知道单电子波函数。`  
+为了解决这个问题，我们需要使用迭代算法来处理：  
+
+1. 定义一个初始的、尝试性的电荷密度n(r);
+2. 求解K-S方程，得到单电子波函数\Psi (r)
