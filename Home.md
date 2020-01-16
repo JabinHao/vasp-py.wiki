@@ -44,16 +44,21 @@ Welcome to the pymatgen-vasp- wiki!
 ## 1.2 交换关联泛函
 &emsp;&emsp;由上一节我们知道，要得到电荷密度只需求解K-S方程即可，而求解K-S方程还有一个问题：交换关联方程$E_{XC}[\phi_i]$, 而实际上我们并不清楚交换关联泛函的真实形式。因此我们需要近似：   
 + 局域密度近似(Local Density Approximation,LDA)   
-对于均匀电子气，n(r)=constant, 此时交换关联泛函可以直接导出，我们可以根据每个位置观测到的电荷密度，由均匀电子气得到交换关联能，然后将其作为该位置的交换关联势能，即  
-<center>$V_{XC}(r) = V^{electron gas}_{XC}[n(r)]$</center>
-该近似仅仅使用了局域密度来确定近似的交换关联泛函，因此称作局域密度近似(LDA)，由于只是近似，我们求解K-S方程得到的结果并不能严格求解真实的薛定谔方程  
+对于均匀电子气，n(r)=constant, 此时交换关联泛函可以直接导出，我们可以根据每个位置观测到的电荷密度，由均匀电子气得到交换关联能，然后将其作为该位置的交换关联势能，即   
+<center>$V_{XC}(r) = V^{electron gas}_{XC}[n(r)]$</center>   
+  
+该近似仅仅使用了局域密度来确定近似的交换关联泛函，因此称作局域密度近似(LDA)，由于只是近似，我们求解K-S方程得到的结果并不能严格求解真实的薛定谔方程   
+
 + 广义梯度泛函(Generalized Gradient Approximation,GGA)   
 GGA不仅考虑了局域电荷密度，还考虑了电荷密度的局域梯度（即导数），因此通常来讲更加准确，
-<center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r)]$</center>
+<center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r)]$</center>   
+
 可以采用不同的方法将电荷密度的梯度包含在GGA泛函中，因此GGA有许多种，常用的有Perdew-Wang(PW91)和Perdew-Burke-Ernzerhof(PBE), 此外还有RPBE、WC等。   
+  
 + 含动能密度的广义梯度近似(meta-GGA)   
 由GGA定义可知，如果在泛函中包含更多信息，则可以提高其精度，我们可以进一步将密度函数的二阶梯度考虑进去，这就是meta-GGA方法，可以写作：
 <center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r),\bigtriangledown ^2n(r)]$</center>   
+
 + 杂化泛函（Hybrid Functionals）   
 Hartree-Fock自洽场近似方法可以给出体系精确交换能，用该交换能与DFT中的交换能做线性组合得到体系的交换关联泛函称为杂化泛函，且可以通过线性组合系数调节两者比例，使结果更准确。该类型的泛函包括HSE06、B3LYP等。
 <center>$V^{B3LYP}_{XC}= V_{XC}^{LDA}+\alpha_1(E^exchange-V_X^{LDA})+\alpha_2(V_X^{GGA}-V_X^{LDA})+\alpha_3(V_C^{GGA}-V_C^{LDA})$</center> 
