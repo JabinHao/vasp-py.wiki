@@ -15,4 +15,4 @@ Welcome to the pymatgen-vasp- wiki!
 + 定理二：使整体泛函最小化的电荷密度就是对应于薛定谔方程完全解的真实电荷密度。  
 
 将上述定理中的泛函写成单电子波函数的形式，则能量泛函可以写成
-
+![kong](https://github.com/JabinHao/vasp-py/picture/能量泛函.jpg)
