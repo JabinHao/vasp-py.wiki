@@ -1,4 +1,7 @@
-Welcome to the pymatgen-vasp- wiki!
+Welcome to the pymatgen-vasp- wiki!  
+  
+**如果公式不能正常显示,请安装插件:**
+[MathJax Plugin for Github](https://chrome.google.com/webstore/detail/mathjax-plugin-for-github/ioemnmodlmafdkllaclgeombjnmnbima)
 ## 前言
     
 &emsp;&emsp;本项目开始于2019年10月29日，主要内容是第一性原理结合高通量库对电解质及电极材料进行计算以预测其性能。开这个项目是因为初入计算方向，经历坎坷颇多，希望能记录自己的学习历程，同时将来组里可能还会有其他师弟师妹接触这个方向，也算是给他们铺路吧，希望他们在未来的科研路上能少些坎坷，节省些时间。  
@@ -45,19 +48,36 @@ Welcome to the pymatgen-vasp- wiki!
 &emsp;&emsp;由上一节我们知道，要得到电荷密度只需求解K-S方程即可，而求解K-S方程还有一个问题：交换关联方程$E_{XC}[\phi_i]$, 而实际上我们并不清楚交换关联泛函的真实形式。因此我们需要近似：   
 + 局域密度近似(Local Density Approximation,LDA)   
 对于均匀电子气，n(r)=constant, 此时交换关联泛函可以直接导出，我们可以根据每个位置观测到的电荷密度，由均匀电子气得到交换关联能，然后将其作为该位置的交换关联势能，即   
-<center>$V_{XC}(r) = V^{electron gas}_{XC}[n(r)]$</center>  
+<center>$V_{XC}(r) = V^{electron gas}_{XC}[n(r)]$</center>   
+
 该近似仅仅使用了局域密度来确定近似的交换关联泛函，因此称作局域密度近似(LDA)，由于只是近似，我们求解K-S方程得到的结果并不能严格求解真实的薛定谔方程。
      
 + 广义梯度泛函(Generalized Gradient Approximation,GGA)   
 GGA不仅考虑了局域电荷密度，还考虑了电荷密度的局域梯度（即导数），因此通常来讲更加准确，   
-&emsp;&emsp;&emsp;&emsp;<center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r)]$</center>  
+<center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r)]$</center>  
+
 可以采用不同的方法将电荷密度的梯度包含在GGA泛函中，因此GGA有许多种，常用的有Perdew-Wang(PW91)和Perdew-Burke-Ernzerhof(PBE), 此外还有RPBE、WC等。   
      
 + 含动能密度的广义梯度近似(meta-GGA)   
 由GGA定义可知，如果在泛函中包含更多信息，则可以提高其精度，我们可以进一步将密度函数的二阶梯度考虑进去，这就是meta-GGA方法，可以写作：   
-&emsp;&emsp;&emsp;&emsp;<center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r),\bigtriangledown ^2n(r)]$</center>  
+<center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r),\bigtriangledown ^2n(r)]$</center>  
       
 + 杂化泛函（Hybrid Functionals）   
 Hartree-Fock自洽场近似方法可以给出体系精确交换能，用该交换能与DFT中的交换能做线性组合得到体系的交换关联泛函称为杂化泛函，且可以通过线性组合系数调节两者比例，使结果更准确。该类型的泛函包括HSE06、B3LYP等。    
-&emsp;&emsp;&emsp;&emsp;<center>$V^{B3LYP}_{XC}= V_{XC}^{LDA}+\alpha_1(E^exchange-V_X^{LDA})+\alpha_2(V_X^{GGA}-V_X^{LDA})+\alpha_3(V_C^{GGA}-V_C^{LDA})$</center>  
-+ 12
+<center>$V^{B3LYP}_{XC}= V_{XC}^{LDA}+\alpha_1(E^exchange-V_X^{LDA})+\alpha_2(V_X^{GGA}-V_X^{LDA})+\alpha_3(V_C^{GGA}-V_C^{LDA})$</center>  
+
+## 1.3 DFT计算的基本要素  
+### 1. k点
+这是固体物理里面的概念，我们知道，对于晶体来讲其在三维空间中是周期性重复排列的，可以采用三个晶格矢量$a_1$、$a_2$、$a_3$来定义一个晶胞（超胞），我们可以定义一个倒易空间（也叫k空间），在该空间中，我们用$b_1$、$b_2$、$b_3$来表示超胞，b称为倒格矢。  
+<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/vector.JPG" width = "450" height = "50"/></div>   
+我们将倒易空间的原胞称为布里渊区（Brillouin Zone,BZ）。BZ的体积记作V$_BZ$, 对应的实空间中的原胞体积记作$V_{cell}$, 则  
+<center>V$_{BZ}$ = $\frac{(2\pi)^3}{V_{cell}}$</center>  
+<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/space.JPG" width = "600" height = "300"/></div>  
+倒空间中几个比较重要的k点进行了单独命名： 
+ 
+|k point|name|  
+:-:|:-:|  
+|(0,0,0)|$\Gamma$|  
+|(1,0,0)|X|  
+|(3/4,3/4,0)|K|  
+|(1/2,1/2,1/2)|L|  
