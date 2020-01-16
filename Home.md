@@ -1,14 +1,18 @@
 Welcome to the pymatgen-vasp- wiki!
 ## 前言
     
-本项目开始于2019年10月29日，主要内容是第一性原理结合高通量库对电解质及电极材料进行计算以预测其性能。开这个项目是因为初入计算方向，经历坎坷颇多，希望能记录自己的学习历程，同时将来组里可能还会有其他师弟师妹接触这个方向，也算是给他们铺路吧，希望他们在未来的科研路上能少些坎坷，节省些时间。  
+&emsp;&emsp;本项目开始于2019年10月29日，主要内容是第一性原理结合高通量库对电解质及电极材料进行计算以预测其性能。开这个项目是因为初入计算方向，经历坎坷颇多，希望能记录自己的学习历程，同时将来组里可能还会有其他师弟师妹接触这个方向，也算是给他们铺路吧，希望他们在未来的科研路上能少些坎坷，节省些时间。  
   
   
 # 1.第一性原理计算（DFT）
-  使用vasp进行DFT计算，计算体系的能量并结合materials project 和pymatgen计算体系的ehull(enery above the hull); 首先了解一下什么是第一性原理： 
+&emsp;&emsp;使用vasp进行DFT计算，计算体系的能量并结合materials project 和pymatgen计算体系的ehull(enery above the hull); 首先了解一下什么是第一性原理： 
 >根据原子核和电子相互作用的原理及其基本运动规律，运用量子力学原理，从具体要求出发，经过一些近似处理后直接求解薛定谔方程的算法，习惯上称为第一性原理。   
 
-简单来说，计算材料学包括很多方法，比如量子力学方法、分子动力学方法、Monte Carlo（蒙特卡洛）方法和有限元分析方法等，其中量子力学方法的核心是求描述体系状态的波函数和体系可能具有的能量，即求解薛定谔方程。实际问题中求解薛定谔方程十分困难，因此一般采用求近似解的方法，包括微扰理论、变分原理和密度泛函理论。这里我们主要了解一下密度泛函理论（DFT）
+&emsp;&emsp;简单来说，计算材料学包括很多方法，比如量子力学方法、分子动力学方法、Monte Carlo（蒙特卡洛）方法和有限元分析方法等，其中量子力学方法的核心是求描述体系状态的波函数和体系可能具有的能量，即求解薛定谔方程。实际问题中求解薛定谔方程十分困难，因此一般采用求近似解的方法，包括微扰理论、变分原理和密度泛函理论。这里我们主要了解一下密度泛函理论（DFT）  
+**薛定谔方程:**  
+<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/schrodinger.JPG" width = "400" height = "80" /></div>   
+&emsp;&emsp;方括号中三项分别为每个电子的动能、每个电子与所有原子核之间的作用能、不同电子间的作用能。$\phi$是电子波函数(N维，N为电子总数)，E是电子基态能量。该方程中没有时间变量t，因此这是一个定态薛定谔方程。
+
 ## 1.1 密度泛函理论DFT(density functional theory)
   密度泛函理论的理论基础是Hohenberg-Kohn定理：
 + 定理一：从薛定谔方程得到的基态能量是电荷密度的唯一函数，或者说基态电荷密度唯一决定了基态的所有性质，包括能量和波函数
@@ -20,15 +24,22 @@ Welcome to the pymatgen-vasp- wiki!
 <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/Eknow.JPG" width = "450" height = "90"/></div>   
 上式中的四项分别为：电子的动能，电子和原子核之间的库伦作用，电子之间的库伦作用，原子核之间的库伦作用。   
 
-那么问题来了，我们如何求总能泛函的最小能量解呢，W。Kohn和L.J.Sham给出了答案：Kohn-Sham方程：  
+&emsp;&emsp;那么问题来了，我们如何求总能泛函的最小能量解呢，W.Kohn和L.J.Sham给出了答案：Kohn-Sham方程：  
 <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/KS.JPG" width = "400" height = "50"/></div>   
 式中三个V为三个势能项，其中第二个为Hatree势能，可以写为：
 <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/Hatree.JPG" width = "250" height = "50"/></div>  
   该势能描述的是一个K-S方程所考虑的单个电子，与该问题中全部电子所产生的总电荷密度之间的库伦排斥作用。其中包含了自作用，这在物理上是不存在的，因此需要在交换作用能中进行修正。V$_XC$可以在形式上表示为交换关联能的“泛函导数”，及  
-<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/XC.JPG" width = "250" height = "60"/></div>  
-但是到这里出了一点问题, 我们陷入了一个死循环:
+<div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/XC.JPG" width = "250" height = "60" /></div>  
+&emsp;&emsp;但是到这里出了一点问题, 我们陷入了一个死循环:
 `求单电子波函数->求解K-S方程->需要确定Hatree势能->需要知道电荷密度n(r)->需要知道单电子波函数。`  
 为了解决这个问题，我们需要使用迭代算法来处理：  
 
+```
 1. 定义一个初始的、尝试性的电荷密度n(r);
-2. 求解K-S方程，得到单电子波函数\Psi (r)
+2. 根据第一步的电荷密度n(r)求解K-S方程，得到单电子波函数$\Psi_i$ (r)
+3. 计算由第二步K-S方程得到的电荷密度
+4. 比较得到的电荷密度与第一步使用的电荷密度，若相同则为基态电荷密度，试用其来计算总能，若不同则进行修正重复以上过程。
+```
+以上便是自洽求解的过程，如果想不太懂可以了解一下牛顿迭代法，会对自洽(self-consistent)求解有更深刻的理解。  
+## 1.2 交换关联泛函
+&emsp;&emsp;由上一节我们知道，要得到电荷密度只需求解K-S方程即可，而求解K-S方程还有一个问题：交换关联方程$E_{XC}[\phi_i]$, 而实际上我们并不清楚交换关联泛函的真实形式。   
