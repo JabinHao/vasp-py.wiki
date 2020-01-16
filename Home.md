@@ -28,7 +28,7 @@ Welcome to the pymatgen-vasp- wiki!
 <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/KS.JPG" width = "400" height = "50"/></div>   
 式中三个V为三个势能项，其中第二个为Hatree势能，可以写为：
 <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/Hatree.JPG" width = "250" height = "50"/></div>  
-  该势能描述的是一个K-S方程所考虑的单个电子，与该问题中全部电子所产生的总电荷密度之间的库伦排斥作用。其中包含了自作用，这在物理上是不存在的，因此需要在交换作用能中进行修正。V$_XC$可以在形式上表示为交换关联能的“泛函导数”，及  
+  该势能描述的是一个K-S方程所考虑的单个电子，与该问题中全部电子所产生的总电荷密度之间的库伦排斥作用。其中包含了自作用，这在物理上是不存在的，因此需要在交换作用能中进行修正。$V_{XC}$可以在形式上表示为交换关联能的“泛函导数”，及  
 <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/XC.JPG" width = "250" height = "60" /></div>  
 &emsp;&emsp;但是到这里出了一点问题, 我们陷入了一个死循环:
 `求单电子波函数->求解K-S方程->需要确定Hatree势能->需要知道电荷密度n(r)->需要知道单电子波函数。`  
