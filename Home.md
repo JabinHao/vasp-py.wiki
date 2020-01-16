@@ -61,4 +61,4 @@ GGA不仅考虑了局域电荷密度，还考虑了电荷密度的局域梯度�
 
 + 杂化泛函（Hybrid Functionals）   
 Hartree-Fock自洽场近似方法可以给出体系精确交换能，用该交换能与DFT中的交换能做线性组合得到体系的交换关联泛函称为杂化泛函，且可以通过线性组合系数调节两者比例，使结果更准确。该类型的泛函包括HSE06、B3LYP等。
-<center>$V^{B3LYP}_{XC}= V_{XC}^{LDA}+\alpha_1(E^exchange-V_X^{LDA})+\alpha_2(V_X^{GGA}-V_X^{LDA})+\alpha_3(V_C^{GGA}-V_C^{LDA})$</center> 
+<center> $V^{B3LYP}_{XC}= V_{XC}^{LDA}+\alpha_1(E^exchange-V_X^{LDA})+\alpha_2(V_X^{GGA}-V_X^{LDA})+\alpha_3(V_C^{GGA}-V_C^{LDA})$ </center> 
