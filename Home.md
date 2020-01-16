@@ -45,7 +45,7 @@ Welcome to the pymatgen-vasp- wiki!
 &emsp;&emsp;由上一节我们知道，要得到电荷密度只需求解K-S方程即可，而求解K-S方程还有一个问题：交换关联方程$E_{XC}[\phi_i]$, 而实际上我们并不清楚交换关联泛函的真实形式。因此我们需要近似：   
 + 局域密度近似(Local Density Approximation,LDA)   
 对于均匀电子气，n(r)=constant, 此时交换关联泛函可以直接导出，我们可以根据每个位置观测到的电荷密度，由均匀电子气得到交换关联能，然后将其作为该位置的交换关联势能，即   
-&emsp;&emsp;&emsp;&emsp;<center>$V_{XC}(r) = V^{electron gas}_{XC}[n(r)]$</center>  
+<center>$V_{XC}(r) = V^{electron gas}_{XC}[n(r)]$</center>  
 该近似仅仅使用了局域密度来确定近似的交换关联泛函，因此称作局域密度近似(LDA)，由于只是近似，我们求解K-S方程得到的结果并不能严格求解真实的薛定谔方程。
      
 + 广义梯度泛函(Generalized Gradient Approximation,GGA)   
