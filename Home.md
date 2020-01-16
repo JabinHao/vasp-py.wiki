@@ -11,7 +11,7 @@ Welcome to the pymatgen-vasp- wiki!
 &emsp;&emsp;简单来说，计算材料学包括很多方法，比如量子力学方法、分子动力学方法、Monte Carlo（蒙特卡洛）方法和有限元分析方法等，其中量子力学方法的核心是求描述体系状态的波函数和体系可能具有的能量，即求解薛定谔方程。实际问题中求解薛定谔方程十分困难，因此一般采用求近似解的方法，包括微扰理论、变分原理和密度泛函理论。这里我们主要了解一下密度泛函理论（DFT）  
 **薛定谔方程:**  
 <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/schrodinger.JPG" width = "400" height = "80" /></div>   
-&emsp;&emsp;方括号中三项分别为每个电子的动能、每个电子与所有原子核之间的作用能、不同电子间的作用能。$\phi$是电子波函数(N维，N为电子总数)，E是电子基态能量。该方程中没有时间变量t，因此这是一个定态薛定谔方程。
+&emsp;&emsp;方括号中三项分别为每个电子的动能、每个电子与所有原子核之间的作用能、不同电子间的作用能。$\psi$是电子波函数(N维，N为电子总数)，E是电子基态能量。该方程中没有时间变量t，因此这是一个定态薛定谔方程。
 
 ## 1.1 密度泛函理论DFT(density functional theory)
   密度泛函理论的理论基础是Hohenberg-Kohn定理：
