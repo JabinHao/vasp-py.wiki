@@ -49,12 +49,12 @@ Welcome to the pymatgen-vasp- wiki!
 该近似仅仅使用了局域密度来确定近似的交换关联泛函，因此称作局域密度近似(LDA)，由于只是近似，我们求解K-S方程得到的结果并不能严格求解真实的薛定谔方程。
      
 + 广义梯度泛函(Generalized Gradient Approximation,GGA)   
-GGA不仅考虑了局域电荷密度，还考虑了电荷密度的局域梯度（即导数），因此通常来讲更加准确，
+GGA不仅考虑了局域电荷密度，还考虑了电荷密度的局域梯度（即导数），因此通常来讲更加准确，   
 &emsp;&emsp;&emsp;&emsp;<center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r)]$</center>  
 可以采用不同的方法将电荷密度的梯度包含在GGA泛函中，因此GGA有许多种，常用的有Perdew-Wang(PW91)和Perdew-Burke-Ernzerhof(PBE), 此外还有RPBE、WC等。   
      
 + 含动能密度的广义梯度近似(meta-GGA)   
-由GGA定义可知，如果在泛函中包含更多信息，则可以提高其精度，我们可以进一步将密度函数的二阶梯度考虑进去，这就是meta-GGA方法，可以写作：  
+由GGA定义可知，如果在泛函中包含更多信息，则可以提高其精度，我们可以进一步将密度函数的二阶梯度考虑进去，这就是meta-GGA方法，可以写作：   
 &emsp;&emsp;&emsp;&emsp;<center>$V^{GGA}_{XC}(r) = V_{XC}[n(r),\bigtriangledown n(r),\bigtriangledown ^2n(r)]$</center>  
       
 + 杂化泛函（Hybrid Functionals）   
