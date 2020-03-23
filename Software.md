@@ -17,6 +17,8 @@
 * ONETEP 线性标度方法
 * DFTB+ 紧束缚近似方法
 * VAMP 原子轨道线性组合方法
+* CANTERA 化学反应动力学
+* NMR CASEP 预测分子和固态材料的关键磁共振特性，如NMR化学位移和电场梯度张量
 
 **经典模拟方法**  
 * COMPASS II 高精度力场
@@ -27,7 +29,6 @@
 * Blends 混合体系相容性研究
 * Conformers 聚合物构象研究
 * Sorption 预测基础性质，比如吸附位、吸附等温线（或加载曲线）和亨利常数
-* Synthia 基团贡献法预测聚合物性能
  
 **介观模拟方法**  
 * Mesocite 耗散粒子动力学、 粗粒化分子动力学
@@ -39,12 +40,14 @@
 **晶体、 结晶与仪器分析方法**  
 * Polymorph Predictor 基于力场找到分子的稳定堆积
 * X 射线、 中子、 电子衍射谱解析工具包  
-** Reflex, Reflex Plus, Reflex QPA：辅助衍射数据的解释以确定晶体构型，以及验证实验和计算的数据  
-X-Cell：指示中等和高质量的粉末衍射数据，包括来自 X 光、中子或是电子辐射源的衍射数据。
+    * Reflex, Reflex Plus, Reflex QPA：辅助衍射数据的解释以确定晶体构型，以及验证实验和计算的数据  
+    * X-Cell：指示中等和高质量的粉末衍射数据，包括来自 X 光、中子或是电子辐射源的衍射数据。
 * Morphology 预测晶粒形貌
+* Motif 分析分子晶体中的连通性信息，提供了氢键拓扑结构的定性和定量分析方法
 
 **定量构效关系分析**  
 * QSAR /QSAR Plus：利用光学物理化学性质来鉴定化合物  
+* Synthia 基团贡献法预测聚合物性能
 <!--
 Analytical and Crystallization（分析和结晶化）：观测、预测以及修改晶体结构和晶体生长
 Morphology（形态学）
@@ -63,7 +66,8 @@ Polymers and Classical Simulation（高分子和经典模拟）：构造和描�
 Materials Component Collection（材料组件采集）
 Materials Visualizer（材料可视化工具）
 -->
-MS模块比较多，我只用过Castep、Dmol3、Reflex
+---  
+MS模块比较多，我只用过Castep、Dmol3、Reflex，因此下面详细介绍一下这三个模块，其他模块的具体内容见：[MS]()
 ### 1) Castep
 ## 1.2 VASP
 ## 1.3 LAMMPS
