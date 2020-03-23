@@ -4,7 +4,7 @@ Welcome to the pymatgen-vasp- wiki!
 [MathJax Plugin for Github](https://chrome.google.com/webstore/detail/mathjax-plugin-for-github/ioemnmodlmafdkllaclgeombjnmnbima)
   
    
-# 1.第一性原理计算（DFT）
+# 第一性原理计算（DFT）
 &emsp;&emsp; 首先了解一下什么是第一性原理： 
 >根据原子核和电子相互作用的原理及其基本运动规律，运用量子力学原理，从具体要求出发，经过一些近似处理后直接求解薛定谔方程的算法，习惯上称为第一性原理。   
 
@@ -16,7 +16,7 @@ Welcome to the pymatgen-vasp- wiki!
 <br/>  
 
 _以下内容主要参考自《Density Functional Theory——A Practical Introduction》_   
-## 1.1 密度泛函理论DFT(density functional theory)
+## 1 密度泛函理论DFT(density functional theory)
   密度泛函理论的理论基础是Hohenberg-Kohn定理：
 + 定理一：从薛定谔方程得到的基态能量是电荷密度的唯一函数，或者说基态电荷密度唯一决定了基态的所有性质，包括能量和波函数
 + 定理二：使整体泛函最小化的电荷密度就是对应于薛定谔方程完全解的真实电荷密度。  
@@ -44,7 +44,7 @@ _以下内容主要参考自《Density Functional Theory——A Practical Introd
 4. 比较得到的电荷密度与第一步使用的电荷密度，若相同则为基态电荷密度，试用其来计算总能，若不同则进行修正重复以上过程。
 ```
 以上便是自洽求解的过程，如果想不太懂可以了解一下牛顿迭代法，会对自洽(self-consistent)求解有更深刻的理解。  
-## 1.2 交换关联泛函
+## 2 交换关联泛函
 &emsp;&emsp;由上一节我们知道，要得到电荷密度只需求解K-S方程即可，而求解K-S方程还有一个问题：交换关联方程$E_{XC}[\phi_i]$, 而实际上我们并不清楚交换关联泛函的真实形式。因此我们需要近似：   
 + 局域密度近似(Local Density Approximation,LDA)   
 对于均匀电子气，n(r)=constant, 此时交换关联泛函可以直接导出，我们可以根据每个位置观测到的电荷密度，由均匀电子气得到交换关联能，然后将其作为该位置的交换关联势能，即   
@@ -66,8 +66,8 @@ GGA不仅考虑了局域电荷密度，还考虑了电荷密度的局域梯度�
 Hartree-Fock自洽场近似方法可以给出体系精确交换能，用该交换能与DFT中的交换能做线性组合得到体系的交换关联泛函称为杂化泛函，且可以通过线性组合系数调节两者比例，使结果更准确。该类型的泛函包括HSE06、B3LYP等。    
 <center>$V^{B3LYP}_{XC}= V_{XC}^{LDA}+\alpha_1(E^exchange-V_X^{LDA})+\alpha_2(V_X^{GGA}-V_X^{LDA})+\alpha_3(V_C^{GGA}-V_C^{LDA})$</center>  
 
-## 1.3 DFT计算的基本要素  
-### 1. 倒易空间与k点  
+## 3 DFT计算的基本要素  
+### 3.1 倒易空间与k点  
 #### 1) 概念  
 这是固体物理里面的概念，我们知道，对于晶体来讲其在三维空间中是周期性重复排列的，可以采用三个晶格矢量$a_1$、$a_2$、$a_3$来定义一个晶胞（超胞），我们可以定义一个倒易空间（也叫k空间），在该空间中，我们用$b_1$、$b_2$、$b_3$来表示超胞，b称为倒格矢。  
 <div align=center><img src="https://github.com/JabinHao/vasp-py/blob/master/picture/vector.JPG" width = "450" height = "50"/></div>   
@@ -93,7 +93,7 @@ a,0,0
 则相应的K点网格应取 M * M * M/4 (比如8 * 8 * 2)。  
 #### 3) 特殊情况——金属  
 金属存在费米面，在K空间中的积分不连续，需要大量的K点才能给出收敛精度较高的结果，因此要采用一些近似方法，常用的有四面体方法和模糊化方法(Fermi-Dirac函数)。  
-### 2. 截断能(Energy Cutoffs)  
+### 3.2 截断能(Energy Cutoffs)  
 待续  
-### 3.赝势  
+### 3.3 赝势  
 待续 
