@@ -67,7 +67,7 @@ Materials Component Collection（材料组件采集）
 Materials Visualizer（材料可视化工具）
 -->
 ---  
-MS模块比较多，我只用过Castep、Dmol3、Reflex，因此下面详细介绍一下这三个模块，其他模块的具体内容见：[MS]()
+MS模块比较多，我只用过Castep、Dmol3、Reflex，因此下面详细介绍一下这三个模块，其他模块的具体内容见：[MS overview]()、[MS模块介绍]()
 ### 1) Castep
 ## 1.2 VASP
 ## 1.3 LAMMPS
@@ -75,3 +75,4 @@ MS模块比较多，我只用过Castep、Dmol3、Reflex，因此下面详细介�
 # 3. 数据处理
 **Reference**  
 1. [https://www.neotrident.com/index.php/product/proinfo/29.html](https://www.neotrident.com/index.php/product/proinfo/29.html)
+2. [biovia-materials-studio官网](https://www.3dsbiovia.com/products/collaborative-science/biovia-materials-studio/)
