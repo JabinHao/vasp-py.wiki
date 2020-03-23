@@ -71,7 +71,7 @@ MS模块比较多，我只用过Castep、Dmol3、Reflex，因此下面详细介�
 ### 1) Castep
 ## 1.2 VASP
 ## 1.3 LAMMPS
-# 2. 可视化、建模及分析软件
+# 2. 可视化及分析软件
 ## 2.1 Visualization Software(可视化及建模)
 ## 2.2 Analytical Software(计算结果分析)
 **Reference**  
