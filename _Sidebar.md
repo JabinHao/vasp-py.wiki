@@ -15,6 +15,10 @@
 * [DFT software ](https://github.com/JabinHao/vasp-py/wiki/Software)
     * [Materials Studio](https://github.com/JabinHao/vasp-py/wiki/Software#11-materials-studio)
     * [VASP](https://github.com/JabinHao/vasp-py/wiki/Software#12-vasp)
+    * [LAMMPS](https://github.com/JabinHao/vasp-py/wiki/Software#13-lammps)
+* []()
+* []()
+
 ## Communication
 
 * [FAQ](https://github.com/onevcat/Kingfisher/wiki/FAQ)
