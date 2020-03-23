@@ -67,7 +67,7 @@ Materials Component Collection（材料组件采集）
 Materials Visualizer（材料可视化工具）
 -->
 ---  
-MS模块比较多，我只用过Castep、Dmol3、Reflex，因此下面详细介绍一下这三个模块，其他模块的具体内容见：[MS overview]()、[MS模块介绍]()
+MS模块比较多，我只用过Castep、Dmol3、Reflex，因此下面详细介绍一下这三个模块，其他模块的具体内容见：[MS overview](https://github.com/JabinHao/vasp-py/blob/master/docs/materials-studio-overview.pdf)、[MS模块介绍](https://github.com/JabinHao/vasp-py/blob/master/docs/MS总介.pdf)
 ### 1) Castep
 ## 1.2 VASP
 ## 1.3 LAMMPS
