@@ -17,8 +17,8 @@
     * [VASP](https://github.com/JabinHao/vasp-py/wiki/Software#12-vasp)
     * [LAMMPS](https://github.com/JabinHao/vasp-py/wiki/Software#13-lammps)
 * [Visualization and Analytical Software](https://github.com/JabinHao/vasp-py/wiki/Software#2-%E5%8F%AF%E8%A7%86%E5%8C%96%E5%8F%8A%E5%BB%BA%E6%A8%A1%E8%BD%AF%E4%BB%B6)
-    * [Visualization Software](https://github.com/JabinHao/vasp-py/wiki/Software#21-visualization-software%E5%8F%AF%E8%A7%86%E5%8C%96%E5%8F%8A%E5%BB%BA%E6%A8%A1)
-    * [Analytical Software](https://github.com/JabinHao/vasp-py/wiki/Software#22-analytical-software%E8%AE%A1%E7%AE%97%E7%BB%93%E6%9E%9C%E5%88%86%E6%9E%90)
+    * [Visualization](https://github.com/JabinHao/vasp-py/wiki/Software#21-visualization-software%E5%8F%AF%E8%A7%86%E5%8C%96%E5%8F%8A%E5%BB%BA%E6%A8%A1)
+    * [Analytical](https://github.com/JabinHao/vasp-py/wiki/Software#22-analytical-software%E8%AE%A1%E7%AE%97%E7%BB%93%E6%9E%9C%E5%88%86%E6%9E%90)
 
 ## Communication
 
