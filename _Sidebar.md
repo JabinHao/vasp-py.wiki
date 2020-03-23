@@ -5,6 +5,12 @@
     * [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
 * [API Reference](http://onevcat.github.io/Kingfisher/)
 
+## Fundament of Density functional theory (DFT)
+* [Introduction](https://github.com/JabinHao/vasp-py/wiki/Fundment-of-Density-functional-theory-(DFT)#%E7%AC%AC%E4%B8%80%E6%80%A7%E5%8E%9F%E7%90%86%E8%AE%A1%E7%AE%97dft)
+* [Density functional theory](https://github.com/JabinHao/vasp-py/wiki/Fundment-of-Density-functional-theory-(DFT)#1-%E5%AF%86%E5%BA%A6%E6%B3%9B%E5%87%BD%E7%90%86%E8%AE%BAdftdensity-functional-theory)
+* [Exchange-correlation functional](https://github.com/JabinHao/vasp-py/wiki/Fundment-of-Density-functional-theory-(DFT)#2-%E4%BA%A4%E6%8D%A2%E5%85%B3%E8%81%94%E6%B3%9B%E5%87%BD)
+* [Nuts and bolts of DFT calculation](https://github.com/JabinHao/vasp-py/wiki/Fundment-of-Density-functional-theory-(DFT)#3-dft%E8%AE%A1%E7%AE%97%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%A6%81%E7%B4%A0)
+
 ## Migration Guide
 
 * [3.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide)
