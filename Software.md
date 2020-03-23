@@ -26,5 +26,5 @@ Materials Visualizer（材料可视化工具）
 # 2. 可视化及建模软件
 # 3. 数据处理
 **Reference**  
-1. (https://www.neotrident.com/index.php/product/proinfo/29.html) 
- [https://www.neotrident.com/index.php/product/proinfo/29.html]
+[https://www.neotrident.com/index.php/product/proinfo/29.html]
+ (https://www.neotrident.com/index.php/product/proinfo/29.html)
