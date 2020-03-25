@@ -18,3 +18,10 @@ git merge origin/master
 ***
 
 ```
+*** 
+## 2. fatal: 远程 origin 已经存在。
+原因: git远程地址配错，执行以下命令删除并重新配置
+```
+git remote rm origin
+git remote add origin <url>
+``` 
