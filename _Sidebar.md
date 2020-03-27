@@ -11,10 +11,10 @@
 * [Exchange-correlation functional](https://github.com/JabinHao/vasp-py/wiki/Fundment-of-Density-functional-theory-(DFT)#2-%E4%BA%A4%E6%8D%A2%E5%85%B3%E8%81%94%E6%B3%9B%E5%87%BD)
 * [Nuts and bolts of DFT calculation](https://github.com/JabinHao/vasp-py/wiki/Fundment-of-Density-functional-theory-(DFT)#3-dft%E8%AE%A1%E7%AE%97%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%A6%81%E7%B4%A0)
 
-## Migration Guide
+## Git Guide
 
-* [3.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide)
-* [2.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-2.0-Migration-Guide)
+* [Basic Operations](https://github.com/JabinHao/vasp-py/wiki/git%E7%9B%B8%E5%85%B3#git%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4)
+* [Common Problems](https://github.com/JabinHao/vasp-py/wiki/git%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#git%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 ## Software
 
