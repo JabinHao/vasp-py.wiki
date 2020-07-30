@@ -40,7 +40,7 @@ echo your_dir >> .git/info/sparse-checkout
 ```
 git pull origin master
 ```
-相关链接：git官网-Sparse checkout
+相关链接：[git官网-Sparse checkout](https://git-scm.com/docs/git-sparse-checkout#_sparse_checkout)
 ***
 ## git常见问题
 ### 1. push到远程分支被拒绝
